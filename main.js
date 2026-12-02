@@ -1,27 +1,38 @@
-const input=document.getElementById("input");
-const listcontainer=document.getElementById("listcontainer");
-function addtask(){
+const input = document.getElementById("input");
+const listContainer = document.getElementById("listcontainer");
 
-    if(input.value ===' '){
-        alert("you must write something");
-    }
-    else{
+function addtask() {
+    const text = input.value.trim();
 
-        let li= document.createElement("li");
-        li.innerHTML=input.value;
-        listcontainer.appendChild(li);
-        let span =document.createElement("span");
-        span.innerHTML="\u00d7";
-        li.appendChild(span);
+    if (!text) {
+        alert("You must write something!");
+        return;
     }
-    input.value="";
+
+    const li = document.createElement("li");
+    // textContent instead of innerHTML so task text cannot inject markup.
+    li.textContent = text;
+
+    const span = document.createElement("span");
+    span.textContent = "\u00d7";
+    li.appendChild(span);
+
+    listContainer.appendChild(li);
+    input.value = "";
+    input.focus();
 }
 
-listcontainer.addEventListener("click",function(e){
-    if(e.target.tagName==="LI"){
-        e.target.classlist.toggle("checked");
-    }
-    else if (e.target.tagName==="SPAN"){
+listContainer.addEventListener("click", function (e) {
+    if (e.target.tagName === "LI") {
+        e.target.classList.toggle("checked");
+    } else if (e.target.tagName === "SPAN") {
         e.target.parentElement.remove();
     }
-},false);
+});
+
+// Allow adding a task with the Enter key.
+input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+        addtask();
+    }
+});
